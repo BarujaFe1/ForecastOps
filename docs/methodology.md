@@ -11,7 +11,7 @@ ForecastOps uses **rolling temporal backtesting**. History is never shuffled. Ea
 | Naive | Last observed value repeated |
 | Seasonal naive | Same weekday from prior week |
 | Moving average | Mean of last 14 days |
-| Holt-Winters | Additive trend + weekly seasonality (`statsmodels`) |
+| Holt-Winters | Lightweight additive trend + weekly seasonality (NumPy) |
 
 ## Error metrics
 

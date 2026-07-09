@@ -1,0 +1,277 @@
+{
+  "demo": {
+    "name": "daily_sales_demo",
+    "description": "365 days of synthetic daily sales for one SKU with seasonality, weekday effects and promo spikes.",
+    "rows": 365,
+    "columns": [
+      "date",
+      "sku",
+      "units_sold",
+      "revenue",
+      "stock_on_hand",
+      "promo_flag",
+      "weekday"
+    ],
+    "date_start": "2024-01-01",
+    "date_end": "2024-12-30",
+    "sku": "SKU-DEMO-01",
+    "metric_focus": "units_sold",
+    "path": "G:/dev/ForecastOps/data/seed/daily_sales_demo.csv",
+    "notice": "ForecastOps demo uses synthetic operational sales. It is for portfolio evaluation of forecasting, backtesting and scenario decisions \u2014 not for automated purchasing on real inventory without human review."
+  },
+  "forecast": {
+    "model": "holt_winters",
+    "metric": "units_sold",
+    "horizon_days": 28,
+    "confidence_level": 0.8,
+    "history_points": 365,
+    "forecast": [
+      {
+        "date": "2024-12-31",
+        "yhat": 14.79,
+        "yhat_lower": 11.24,
+        "yhat_upper": 18.33
+      },
+      {
+        "date": "2025-01-01",
+        "yhat": 16.86,
+        "yhat_lower": 11.85,
+        "yhat_upper": 21.86
+      },
+      {
+        "date": "2025-01-02",
+        "yhat": 16.36,
+        "yhat_lower": 10.22,
+        "yhat_upper": 22.49
+      },
+      {
+        "date": "2025-01-03",
+        "yhat": 20.03,
+        "yhat_lower": 12.95,
+        "yhat_upper": 27.12
+      },
+      {
+        "date": "2025-01-04",
+        "yhat": 24.14,
+        "yhat_lower": 16.22,
+        "yhat_upper": 32.06
+      },
+      {
+        "date": "2025-01-05",
+        "yhat": 18.68,
+        "yhat_lower": 10.0,
+        "yhat_upper": 27.35
+      },
+      {
+        "date": "2025-01-06",
+        "yhat": 14.37,
+        "yhat_lower": 5.0,
+        "yhat_upper": 23.74
+      },
+      {
+        "date": "2025-01-07",
+        "yhat": 14.69,
+        "yhat_lower": 4.67,
+        "yhat_upper": 24.7
+      },
+      {
+        "date": "2025-01-08",
+        "yhat": 16.76,
+        "yhat_lower": 6.13,
+        "yhat_upper": 27.38
+      },
+      {
+        "date": "2025-01-09",
+        "yhat": 16.26,
+        "yhat_lower": 5.06,
+        "yhat_upper": 27.46
+      },
+      {
+        "date": "2025-01-10",
+        "yhat": 19.93,
+        "yhat_lower": 8.19,
+        "yhat_upper": 31.68
+      },
+      {
+        "date": "2025-01-11",
+        "yhat": 24.04,
+        "yhat_lower": 11.77,
+        "yhat_upper": 36.31
+      },
+      {
+        "date": "2025-01-12",
+        "yhat": 18.58,
+        "yhat_lower": 5.81,
+        "yhat_upper": 31.35
+      },
+      {
+        "date": "2025-01-13",
+        "yhat": 14.27,
+        "yhat_lower": 1.02,
+        "yhat_upper": 27.52
+      },
+      {
+        "date": "2025-01-14",
+        "yhat": 14.59,
+        "yhat_lower": 0.87,
+        "yhat_upper": 28.31
+      },
+      {
+        "date": "2025-01-15",
+        "yhat": 16.66,
+        "yhat_lower": 2.49,
+        "yhat_upper": 30.83
+      },
+      {
+        "date": "2025-01-16",
+        "yhat": 16.16,
+        "yhat_lower": 1.56,
+        "yhat_upper": 30.76
+      },
+      {
+        "date": "2025-01-17",
+        "yhat": 19.84,
+        "yhat_lower": 4.81,
+        "yhat_upper": 34.86
+      },
+      {
+        "date": "2025-01-18",
+        "yhat": 23.94,
+        "yhat_lower": 8.5,
+        "yhat_upper": 39.38
+      },
+      {
+        "date": "2025-01-19",
+        "yhat": 18.48,
+        "yhat_lower": 2.64,
+        "yhat_upper": 34.32
+      },
+      {
+        "date": "2025-01-20",
+        "yhat": 14.17,
+        "yhat_lower": 0.0,
+        "yhat_upper": 30.4
+      },
+      {
+        "date": "2025-01-21",
+        "yhat": 14.49,
+        "yhat_lower": 0.0,
+        "yhat_upper": 31.1
+      },
+      {
+        "date": "2025-01-22",
+        "yhat": 16.56,
+        "yhat_lower": 0.0,
+        "yhat_upper": 33.55
+      },
+      {
+        "date": "2025-01-23",
+        "yhat": 16.06,
+        "yhat_lower": 0.0,
+        "yhat_upper": 33.41
+      },
+      {
+        "date": "2025-01-24",
+        "yhat": 19.74,
+        "yhat_lower": 2.03,
+        "yhat_upper": 37.45
+      },
+      {
+        "date": "2025-01-25",
+        "yhat": 23.84,
+        "yhat_lower": 5.78,
+        "yhat_upper": 41.9
+      },
+      {
+        "date": "2025-01-26",
+        "yhat": 18.38,
+        "yhat_lower": 0.0,
+        "yhat_upper": 36.78
+      },
+      {
+        "date": "2025-01-27",
+        "yhat": 14.08,
+        "yhat_lower": 0.0,
+        "yhat_upper": 32.82
+      }
+    ],
+    "backtest": {
+      "model": "holt_winters",
+      "mae": 4.795,
+      "mape": 30.531,
+      "rmse": 5.803,
+      "coverage": 1.0,
+      "folds": 4
+    },
+    "action_plan": [
+      "Planejar cobertura para ~18 unidades/dia no horizonte de 28 dias.",
+      "Comparar MAE/MAPE do backtest antes de trocar o modelo em produ\u00e7\u00e3o.",
+      "Usar o intervalo superior como buffer de servi\u00e7o em picos promocionais.",
+      "Revisar cen\u00e1rios 'e se' antes de emitir pedido de compra."
+    ],
+    "limitations": [
+      "Baseline transparente: n\u00e3o \u00e9 deep learning nem modelo causal.",
+      "Intervalos usam aproxima\u00e7\u00e3o normal e ampliam com o horizonte.",
+      "Dataset demo sint\u00e9tico \u2014 m\u00e9tricas n\u00e3o generalizam para outro neg\u00f3cio sem retreinamento.",
+      "Eventos externos n\u00e3o modelados (feriados avan\u00e7ados, rupturas de fornecedor)."
+    ],
+    "disclaimer": "ForecastOps communicates uncertainty and evaluation, not certainty. Use forecasts as decision support with explicit limitations \u2014 never as unguarded automated purchase or staffing orders."
+  },
+  "models": {
+    "metric": "units_sold",
+    "models": [
+      {
+        "model": "naive",
+        "mae": 5.232,
+        "mape": 31.211,
+        "rmse": 6.361,
+        "coverage": 1.0,
+        "folds": 4
+      },
+      {
+        "model": "seasonal_naive",
+        "mae": 4.839,
+        "mape": 30.55,
+        "rmse": 5.867,
+        "coverage": 1.0,
+        "folds": 4
+      },
+      {
+        "model": "moving_average",
+        "mae": 4.454,
+        "mape": 29.707,
+        "rmse": 5.445,
+        "coverage": 1.0,
+        "folds": 4
+      },
+      {
+        "model": "holt_winters",
+        "mae": 4.795,
+        "mape": 30.531,
+        "rmse": 5.803,
+        "coverage": 1.0,
+        "folds": 4
+      }
+    ]
+  },
+  "scenario": {
+    "scenario_label": "shock=+10% | lead=7d | SL=95%",
+    "expected_demand_28d": 546.43,
+    "stockout_risk": 0.83,
+    "recommended_order_qty": 32,
+    "days_of_cover": 6.15,
+    "decision_cards": [
+      "Demanda esperada 28d sob cen\u00e1rio: 546 unidades.",
+      "Risco de ruptura estimado: 83%.",
+      "Pedido sugerido: 32 unidades (estoque atual 120).",
+      "Cobertura aproximada: 6.1 dias ao ritmo projetado."
+    ],
+    "limitations": [
+      "Simula\u00e7\u00e3o determin\u00edstica sobre forecast baseline \u2014 n\u00e3o \u00e9 otimiza\u00e7\u00e3o estoc\u00e1stica completa.",
+      "Service level usa buffer gaussiano simplificado.",
+      "N\u00e3o modela restri\u00e7\u00f5es de fornecedor, MOQ ou custo de capital."
+    ],
+    "disclaimer": "ForecastOps demo uses synthetic operational sales. It is for portfolio evaluation of forecasting, backtesting and scenario decisions \u2014 not for automated purchasing on real inventory without human review."
+  },
+  "notice": "Static lab snapshot \u2014 synthetic operational forecast demo. Not production financial forecasting."
+}

@@ -21,14 +21,38 @@
     <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-React-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
     <img alt="Python" src="https://img.shields.io/badge/Python-Forecasting-3776AB?style=for-the-badge&logo=python&logoColor=white" />
     <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-API-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
-    <img alt="statsmodels" src="https://img.shields.io/badge/statsmodels-Time%20Series-6B4FBB?style=for-the-badge" />
+    <img alt="NumPy" src="https://img.shields.io/badge/NumPy-Baselines-013243?style=for-the-badge&logo=numpy&logoColor=white" />
     <img alt="Uncertainty Aware" src="https://img.shields.io/badge/Uncertainty--Aware-Decision%20Support-22C55E?style=for-the-badge" />
   </p>
 </div>
 
 <p align="center">
+  <a href="https://barujafe1.github.io/ForecastOps/">
+    <img alt="Live Demo" src="https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-3DCEB0?style=for-the-badge" />
+  </a>
+  <a href="https://github.com/BarujaFe1/ForecastOps">
+    <img alt="GitHub" src="https://img.shields.io/badge/GitHub-BarujaFe1%2FForecastOps-181717?style=for-the-badge&logo=github" />
+  </a>
+</p>
+
+<p align="center">
   <img src="./assets/hero-cover.png" alt="ForecastOps product overview" width="100%" />
 </p>
+
+> **Caveat / Escopo do lab**  
+> O ForecastOps é um **MVP lab** de previsão operacional com dados sintéticos (baseline, backtest temporal, fan chart e what-if de estoque). **Não é** um sistema de previsão financeira de produção, nem deve ser usado para ordens automatizadas de compra/investimento sem revisão humana.
+
+---
+
+## 🌐 Live Demo
+
+| Surface | URL |
+|---|---|
+| **Web cockpit (lab)** | [https://barujafe1.github.io/ForecastOps/](https://barujafe1.github.io/ForecastOps/) |
+| **Homepage portfolio** | [https://barujafe.vercel.app](https://barujafe.vercel.app) (card Lab) |
+| **GitHub** | [https://github.com/BarujaFe1/ForecastOps](https://github.com/BarujaFe1/ForecastOps) |
+
+A demo pública roda em modo **lab snapshot** (dados sintéticos pré-computados via GitHub Pages). Scaffolding dual-Vercel (`forecastops` + `forecastops-api`) está no repositório; o deploy Vercel ficou bloqueado temporariamente pela cota diária do plano Hobby (`api-deployments-free-per-day`).
 
 ---
 
@@ -248,8 +272,9 @@ Tradução da previsão em pedido sugerido, risco de ruptura, dias de cobertura 
 - **Framework API:** FastAPI & Uvicorn (Python 3.12)
 - **Modelagem & Validação:** Pydantic v2
 - **Processamento:** Pandas / NumPy
-- **Séries Temporais:** statsmodels (Holt-Winters)
+- **Séries Temporais:** baselines + Holt-Winters aditivo leve (NumPy)
 - **Suite de Testes:** Pytest
+- **Deploy:** Vercel (web + API Python)
 
 ---
 
@@ -380,7 +405,7 @@ python scripts/generate_assets_and_seed.py
 
 O ForecastOps prioriza transparência e avaliação correta:
 * **Naive / Seasonal Naive / Moving Average:** baselines honestos e interpretáveis.
-* **Holt-Winters:** tendência + sazonalidade semanal via `statsmodels`.
+* **Holt-Winters:** tendência + sazonalidade semanal em implementação leve (NumPy), adequada ao lab/demo.
 * **Backtesting temporal:** folds rolantes sem embaralhar o tempo.
 * **Intervalos:** aproximação normal com largura crescente no horizonte.
 * **Cenários:** choque de demanda + buffer de service level para pedido sugerido.
@@ -440,7 +465,7 @@ assets/social-preview.png
 
 ### About sugerido
 ```txt
-Operational forecasting with uncertainty: baselines, temporal backtesting, interval fan charts and what-if inventory scenarios.
+MVP lab: operational forecasting with uncertainty — baselines, temporal backtesting, fan charts and inventory what-ifs on synthetic data. Not production financial forecasting.
 ```
 
 ### Topics sugeridos
@@ -454,12 +479,12 @@ fastapi
 nextjs
 typescript
 python
-statsmodels
 decision-support
 portfolio-project
 data-visualization
 scenario-simulation
 uncertainty
+lab-demo
 ```
 
 ---

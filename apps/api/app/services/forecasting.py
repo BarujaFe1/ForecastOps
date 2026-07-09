@@ -7,7 +7,6 @@ from typing import Literal
 
 import numpy as np
 import pandas as pd
-from statsmodels.tsa.holtwinters import ExponentialSmoothing
 
 from app.models.schemas import (
     BacktestMetric,
@@ -58,20 +57,35 @@ def _fit_predict(history: np.ndarray, model: ModelName, horizon: int) -> np.ndar
         level = float(np.mean(history[-window:]))
         return np.repeat(level, horizon)
 
-    # Holt-Winters additive weekly seasonality
-    try:
-        fit = ExponentialSmoothing(
-            history,
-            trend="add",
-            seasonal="add",
-            seasonal_periods=7,
-            initialization_method="estimated",
-        ).fit(optimized=True)
-        return np.asarray(fit.forecast(horizon), dtype=float)
-    except Exception:
-        window = min(14, len(history))
-        level = float(np.mean(history[-window:]))
-        return np.repeat(level, horizon)
+    # Lightweight additive Holt-Winters (weekly seasonality) — no statsmodels required
+    return _holt_winters_additive(history, horizon, season=7)
+
+
+def _holt_winters_additive(
+    history: np.ndarray, horizon: int, season: int = 7, alpha: float = 0.3, beta: float = 0.1, gamma: float = 0.2
+) -> np.ndarray:
+    y = np.asarray(history, dtype=float)
+    n = len(y)
+    if n < season * 2:
+        window = min(14, n)
+        return np.repeat(float(np.mean(y[-window:])), horizon)
+
+    level = float(np.mean(y[:season]))
+    trend = float((np.mean(y[season : 2 * season]) - np.mean(y[:season])) / season)
+    seasonals = list(y[:season] - level)
+
+    for t in range(n):
+        value = y[t]
+        s = seasonals[t % season]
+        last_level = level
+        level = alpha * (value - s) + (1 - alpha) * (level + trend)
+        trend = beta * (level - last_level) + (1 - beta) * trend
+        seasonals[t % season] = gamma * (value - level) + (1 - gamma) * s
+
+    out = []
+    for h in range(1, horizon + 1):
+        out.append(level + h * trend + seasonals[(n + h - 1) % season])
+    return np.maximum(0.0, np.asarray(out, dtype=float))
 
 
 def _interval(

@@ -74,13 +74,17 @@ export default function HomePage() {
   return (
     <main>
       <section className="hero">
-        <p className="muted">Forecast cockpit · backtesting · scenarios</p>
+        <p className="muted">MVP lab · forecast cockpit · backtesting · scenarios</p>
         <h1 className="brand">ForecastOps</h1>
         <p className="lede">
           Previsão operacional com incerteza: baselines transparentes, backtesting
           temporal, fan chart e simulador &quot;e se&quot; para decisões de estoque e
-          capacidade.
+          capacidade — com dados sintéticos.
         </p>
+        <div className="notice">
+          Caveat: lab de previsão operacional com dados sintéticos. Não é previsão
+          financeira de produção nem automação de compra/investimento.
+        </div>
       </section>
 
       {error ? (

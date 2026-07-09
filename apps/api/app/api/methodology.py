@@ -11,8 +11,12 @@ async def methodology():
             "naive",
             "seasonal_naive",
             "moving_average",
-            "holt_winters",
+            "holt_winters_additive_lightweight",
         ],
+        "scope_note": (
+            "MVP lab for operational demand/inventory decision support with synthetic data. "
+            "Not a production financial forecasting system."
+        ),
         "evaluation": {
             "protocol": "rolling temporal backtest",
             "metrics": ["MAE", "MAPE", "RMSE", "interval_coverage"],

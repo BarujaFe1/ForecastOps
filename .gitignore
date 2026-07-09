@@ -36,6 +36,14 @@ Thumbs.db
 *.sln
 *.swp
 
+# Vercel local link metadata
+.vercel/
+.vercel-api-link/
+
+# Local GitHub Pages export scratch
+.gh-pages-tmp/
+apps/web/out/
+
 # Environment Variables / Secrets
 .env
 .env.local
@@ -53,3 +61,5 @@ temp/
 # Uploaded user data (keep seed only)
 data/uploads/*
 !data/uploads/.gitkeep
+.vercel
+.env*
