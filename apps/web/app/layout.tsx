@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ForecastOps — Operational Forecasting Simulator",
+  title: "ForecastOps — Operational Forecasting Lab",
   description:
-    "Forecast demand with uncertainty, backtesting and what-if scenarios for inventory decisions.",
+    "Baselines, temporal backtesting, uncertainty fan charts and inventory what-ifs on synthetic demand. Not production financial forecasting.",
 };
 
 export default function RootLayout({

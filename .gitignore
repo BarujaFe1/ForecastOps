@@ -51,6 +51,9 @@ apps/web/out/
 .env.test.local
 .env.production.local
 .env.*.local
+!.env.example
+!apps/web/.env.example
+!apps/web/.env.production
 
 # Local Exports & Temp
 tmp/
@@ -61,5 +64,6 @@ temp/
 # Uploaded user data (keep seed only)
 data/uploads/*
 !data/uploads/.gitkeep
-.vercel
-.env*
+
+# Vercel local link metadata (duplicate safety)
+.vercel/
