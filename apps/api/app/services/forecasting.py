@@ -19,6 +19,12 @@ from app.models.schemas import (
 from app.services.demo_data import NOTICE, load_demo_frame
 
 ModelName = Literal["naive", "seasonal_naive", "moving_average", "holt_winters"]
+MODEL_NAMES: tuple[ModelName, ...] = (
+    "naive",
+    "seasonal_naive",
+    "moving_average",
+    "holt_winters",
+)
 
 DISCLAIMER = (
     "ForecastOps communicates uncertainty and evaluation, not certainty. "
@@ -47,9 +53,8 @@ def _fit_predict(history: np.ndarray, model: ModelName, horizon: int) -> np.ndar
 
     if model == "seasonal_naive":
         season = 7
-        out = []
-        for h in range(horizon):
-            out.append(history[-(season - (h % season))])
+        # Same weekday from the last full season: y[-7], y[-6], ..., y[-1], then repeat.
+        out = [float(history[-(season - (h % season))]) for h in range(horizon)]
         return np.asarray(out, dtype=float)
 
     if model == "moving_average":
@@ -57,12 +62,16 @@ def _fit_predict(history: np.ndarray, model: ModelName, horizon: int) -> np.ndar
         level = float(np.mean(history[-window:]))
         return np.repeat(level, horizon)
 
-    # Lightweight additive Holt-Winters (weekly seasonality) — no statsmodels required
     return _holt_winters_additive(history, horizon, season=7)
 
 
 def _holt_winters_additive(
-    history: np.ndarray, horizon: int, season: int = 7, alpha: float = 0.3, beta: float = 0.1, gamma: float = 0.2
+    history: np.ndarray,
+    horizon: int,
+    season: int = 7,
+    alpha: float = 0.3,
+    beta: float = 0.1,
+    gamma: float = 0.2,
 ) -> np.ndarray:
     y = np.asarray(history, dtype=float)
     n = len(y)
@@ -76,22 +85,39 @@ def _holt_winters_additive(
 
     for t in range(n):
         value = y[t]
-        s = seasonals[t % season]
+        seasonal = seasonals[t % season]
         last_level = level
-        level = alpha * (value - s) + (1 - alpha) * (level + trend)
+        level = alpha * (value - seasonal) + (1 - alpha) * (level + trend)
         trend = beta * (level - last_level) + (1 - beta) * trend
-        seasonals[t % season] = gamma * (value - level) + (1 - gamma) * s
+        seasonals[t % season] = gamma * (value - level) + (1 - gamma) * seasonal
 
-    out = []
-    for h in range(1, horizon + 1):
-        out.append(level + h * trend + seasonals[(n + h - 1) % season])
+    out = [
+        level + h * trend + seasonals[(n + h - 1) % season]
+        for h in range(1, horizon + 1)
+    ]
     return np.maximum(0.0, np.asarray(out, dtype=float))
+
+
+def _residual_std(history: np.ndarray, model: ModelName) -> float:
+    """In-sample residual scale using one-step rolling forecasts on a holdout tail."""
+    y = np.asarray(history, dtype=float)
+    if len(y) < 28:
+        return float(np.std(y) * 0.2 + 1.0)
+
+    holdout = min(28, len(y) // 4)
+    train = y[:-holdout]
+    actual = y[-holdout:]
+    pred = _fit_predict(train, model, holdout)
+    resid = actual - pred
+    std = float(np.std(resid, ddof=1)) if len(resid) > 1 else float(np.std(resid))
+    if not math.isfinite(std) or std <= 0:
+        return float(np.std(y) * 0.15 + 1.0)
+    return std
 
 
 def _interval(
     point: np.ndarray, residual_std: float, confidence: float
 ) -> tuple[np.ndarray, np.ndarray]:
-    # Normal approx; widen with horizon
     z = {0.5: 0.674, 0.8: 1.282, 0.9: 1.645, 0.95: 1.96}.get(
         round(confidence, 2), 1.282
     )
@@ -122,8 +148,7 @@ def _backtest(
         train = y[:start_test]
         actual = y[start_test:end]
         pred = _fit_predict(train, model, horizon)
-        resid = train[7:] - _fit_predict(train[:-7], model, len(train) - 7)
-        resid_std = float(np.std(resid)) if len(resid) else float(np.std(train) * 0.2)
+        resid_std = _residual_std(train, model)
         lo, hi = _interval(pred, max(resid_std, 1e-6), confidence)
 
         err = actual - pred
@@ -153,28 +178,22 @@ def run_forecast(payload: ForecastRequest) -> ForecastResponse:
     s = _series(df, payload.metric)
     y = s.to_numpy(dtype=float)
     pred = _fit_predict(y, payload.model, payload.horizon_days)
-
-    # residual std from one-step seasonal naive on history
-    one_step = _fit_predict(y[:-7], "seasonal_naive", 7)
-    resid_std = float(np.std(y[-7:] - one_step))
-    if not math.isfinite(resid_std) or resid_std <= 0:
-        resid_std = float(np.std(y) * 0.15 + 1.0)
-
+    resid_std = _residual_std(y, payload.model)
     lo, hi = _interval(pred, resid_std, payload.confidence_level)
     last_date = s.index.max()
-    points: list[PointForecast] = []
-    for i in range(payload.horizon_days):
-        d = (last_date + pd.Timedelta(days=i + 1)).date().isoformat()
-        points.append(
-            PointForecast(
-                date=d,
-                yhat=round(float(pred[i]), 2),
-                yhat_lower=round(float(lo[i]), 2),
-                yhat_upper=round(float(hi[i]), 2),
-            )
+    points: list[PointForecast] = [
+        PointForecast(
+            date=(last_date + pd.Timedelta(days=i + 1)).date().isoformat(),
+            yhat=round(float(pred[i]), 2),
+            yhat_lower=round(float(lo[i]), 2),
+            yhat_upper=round(float(hi[i]), 2),
         )
+        for i in range(payload.horizon_days)
+    ]
 
-    bt = _backtest(y, payload.model, min(14, payload.horizon_days), payload.confidence_level)
+    bt = _backtest(
+        y, payload.model, min(14, payload.horizon_days), payload.confidence_level
+    )
     mean_yhat = float(np.mean(pred))
     action_plan = [
         f"Planejar cobertura para ~{mean_yhat:.0f} unidades/dia no horizonte de {payload.horizon_days} dias.",
@@ -213,7 +232,6 @@ def run_scenario(payload: ScenarioRequest) -> ScenarioResponse:
     daily = float(shocked.mean()) if len(shocked) else 0.0
     days_cover = float(payload.current_stock / daily) if daily > 0 else float("inf")
 
-    # simple newsvendor-ish buffer using residual width
     z = {0.8: 0.84, 0.9: 1.28, 0.95: 1.65, 0.99: 2.33}.get(
         round(payload.service_level, 2), 1.65
     )
@@ -222,7 +240,6 @@ def run_scenario(payload: ScenarioRequest) -> ScenarioResponse:
     target = expected * (payload.lead_time_days / 28.0) + safety
     order_qty = max(0, int(math.ceil(target - payload.current_stock)))
 
-    # stockout risk heuristic
     cover_ratio = payload.current_stock / max(expected, 1.0)
     stockout_risk = float(max(0.0, min(1.0, 1.0 - cover_ratio)))
     if payload.demand_shock_pct > 0:
@@ -258,10 +275,4 @@ def run_scenario(payload: ScenarioRequest) -> ScenarioResponse:
 def compare_models(metric: str = "units_sold") -> list[BacktestMetric]:
     df = load_demo_frame()
     y = _series(df, metric).to_numpy(dtype=float)
-    models: list[ModelName] = [
-        "naive",
-        "seasonal_naive",
-        "moving_average",
-        "holt_winters",
-    ]
-    return [_backtest(y, m, 14, 0.8) for m in models]
+    return [_backtest(y, m, 14, 0.8) for m in MODEL_NAMES]

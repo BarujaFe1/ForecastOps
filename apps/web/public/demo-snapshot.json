@@ -1,4 +1,7 @@
 {
+  "version": "1.1.0",
+  "mode": "static-lab",
+  "notice": "Static lab snapshot \u2014 synthetic operational forecast demo. Not production financial forecasting.",
   "demo": {
     "name": "daily_sales_demo",
     "description": "365 days of synthetic daily sales for one SKU with seasonality, weekday effects and promo spikes.",
@@ -29,170 +32,170 @@
       {
         "date": "2024-12-31",
         "yhat": 14.79,
-        "yhat_lower": 11.24,
-        "yhat_upper": 18.33
+        "yhat_lower": 8.05,
+        "yhat_upper": 21.52
       },
       {
         "date": "2025-01-01",
         "yhat": 16.86,
-        "yhat_lower": 11.85,
-        "yhat_upper": 21.86
+        "yhat_lower": 7.33,
+        "yhat_upper": 26.38
       },
       {
         "date": "2025-01-02",
         "yhat": 16.36,
-        "yhat_lower": 10.22,
-        "yhat_upper": 22.49
+        "yhat_lower": 4.7,
+        "yhat_upper": 28.02
       },
       {
         "date": "2025-01-03",
         "yhat": 20.03,
-        "yhat_lower": 12.95,
-        "yhat_upper": 27.12
+        "yhat_lower": 6.57,
+        "yhat_upper": 33.5
       },
       {
         "date": "2025-01-04",
         "yhat": 24.14,
-        "yhat_lower": 16.22,
-        "yhat_upper": 32.06
+        "yhat_lower": 9.08,
+        "yhat_upper": 39.19
       },
       {
         "date": "2025-01-05",
         "yhat": 18.68,
-        "yhat_lower": 10.0,
-        "yhat_upper": 27.35
+        "yhat_lower": 2.18,
+        "yhat_upper": 35.17
       },
       {
         "date": "2025-01-06",
         "yhat": 14.37,
-        "yhat_lower": 5.0,
-        "yhat_upper": 23.74
+        "yhat_lower": 0.0,
+        "yhat_upper": 32.18
       },
       {
         "date": "2025-01-07",
         "yhat": 14.69,
-        "yhat_lower": 4.67,
-        "yhat_upper": 24.7
+        "yhat_lower": 0.0,
+        "yhat_upper": 33.73
       },
       {
         "date": "2025-01-08",
         "yhat": 16.76,
-        "yhat_lower": 6.13,
-        "yhat_upper": 27.38
+        "yhat_lower": 0.0,
+        "yhat_upper": 36.96
       },
       {
         "date": "2025-01-09",
         "yhat": 16.26,
-        "yhat_lower": 5.06,
-        "yhat_upper": 27.46
+        "yhat_lower": 0.0,
+        "yhat_upper": 37.55
       },
       {
         "date": "2025-01-10",
         "yhat": 19.93,
-        "yhat_lower": 8.19,
-        "yhat_upper": 31.68
+        "yhat_lower": 0.0,
+        "yhat_upper": 42.26
       },
       {
         "date": "2025-01-11",
         "yhat": 24.04,
-        "yhat_lower": 11.77,
-        "yhat_upper": 36.31
+        "yhat_lower": 0.72,
+        "yhat_upper": 47.36
       },
       {
         "date": "2025-01-12",
         "yhat": 18.58,
-        "yhat_lower": 5.81,
-        "yhat_upper": 31.35
+        "yhat_lower": 0.0,
+        "yhat_upper": 42.85
       },
       {
         "date": "2025-01-13",
         "yhat": 14.27,
-        "yhat_lower": 1.02,
-        "yhat_upper": 27.52
+        "yhat_lower": 0.0,
+        "yhat_upper": 39.46
       },
       {
         "date": "2025-01-14",
         "yhat": 14.59,
-        "yhat_lower": 0.87,
-        "yhat_upper": 28.31
+        "yhat_lower": 0.0,
+        "yhat_upper": 40.66
       },
       {
         "date": "2025-01-15",
         "yhat": 16.66,
-        "yhat_lower": 2.49,
-        "yhat_upper": 30.83
+        "yhat_lower": 0.0,
+        "yhat_upper": 43.59
       },
       {
         "date": "2025-01-16",
         "yhat": 16.16,
-        "yhat_lower": 1.56,
-        "yhat_upper": 30.76
+        "yhat_lower": 0.0,
+        "yhat_upper": 43.92
       },
       {
         "date": "2025-01-17",
         "yhat": 19.84,
-        "yhat_lower": 4.81,
-        "yhat_upper": 34.86
+        "yhat_lower": 0.0,
+        "yhat_upper": 48.4
       },
       {
         "date": "2025-01-18",
         "yhat": 23.94,
-        "yhat_lower": 8.5,
-        "yhat_upper": 39.38
+        "yhat_lower": 0.0,
+        "yhat_upper": 53.29
       },
       {
         "date": "2025-01-19",
         "yhat": 18.48,
-        "yhat_lower": 2.64,
-        "yhat_upper": 34.32
+        "yhat_lower": 0.0,
+        "yhat_upper": 48.59
       },
       {
         "date": "2025-01-20",
         "yhat": 14.17,
         "yhat_lower": 0.0,
-        "yhat_upper": 30.4
+        "yhat_upper": 45.03
       },
       {
         "date": "2025-01-21",
         "yhat": 14.49,
         "yhat_lower": 0.0,
-        "yhat_upper": 31.1
+        "yhat_upper": 46.07
       },
       {
         "date": "2025-01-22",
         "yhat": 16.56,
         "yhat_lower": 0.0,
-        "yhat_upper": 33.55
+        "yhat_upper": 48.85
       },
       {
         "date": "2025-01-23",
         "yhat": 16.06,
         "yhat_lower": 0.0,
-        "yhat_upper": 33.41
+        "yhat_upper": 49.05
       },
       {
         "date": "2025-01-24",
         "yhat": 19.74,
-        "yhat_lower": 2.03,
-        "yhat_upper": 37.45
+        "yhat_lower": 0.0,
+        "yhat_upper": 53.4
       },
       {
         "date": "2025-01-25",
         "yhat": 23.84,
-        "yhat_lower": 5.78,
-        "yhat_upper": 41.9
+        "yhat_lower": 0.0,
+        "yhat_upper": 58.17
       },
       {
         "date": "2025-01-26",
         "yhat": 18.38,
         "yhat_lower": 0.0,
-        "yhat_upper": 36.78
+        "yhat_upper": 53.36
       },
       {
         "date": "2025-01-27",
         "yhat": 14.08,
         "yhat_lower": 0.0,
-        "yhat_upper": 32.82
+        "yhat_upper": 49.7
       }
     ],
     "backtest": {
@@ -200,7 +203,7 @@
       "mae": 4.795,
       "mape": 30.531,
       "rmse": 5.803,
-      "coverage": 1.0,
+      "coverage": 0.946,
       "folds": 4
     },
     "action_plan": [
@@ -217,6 +220,800 @@
     ],
     "disclaimer": "ForecastOps communicates uncertainty and evaluation, not certainty. Use forecasts as decision support with explicit limitations \u2014 never as unguarded automated purchase or staffing orders."
   },
+  "forecasts_by_model": {
+    "naive": {
+      "model": "naive",
+      "metric": "units_sold",
+      "horizon_days": 28,
+      "confidence_level": 0.8,
+      "history_points": 365,
+      "forecast": [
+        {
+          "date": "2024-12-31",
+          "yhat": 13.0,
+          "yhat_lower": 4.94,
+          "yhat_upper": 21.06
+        },
+        {
+          "date": "2025-01-01",
+          "yhat": 13.0,
+          "yhat_lower": 1.6,
+          "yhat_upper": 24.4
+        },
+        {
+          "date": "2025-01-02",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 26.96
+        },
+        {
+          "date": "2025-01-03",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 29.12
+        },
+        {
+          "date": "2025-01-04",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 31.02
+        },
+        {
+          "date": "2025-01-05",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 32.74
+        },
+        {
+          "date": "2025-01-06",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 34.32
+        },
+        {
+          "date": "2025-01-07",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 35.79
+        },
+        {
+          "date": "2025-01-08",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 37.18
+        },
+        {
+          "date": "2025-01-09",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 38.48
+        },
+        {
+          "date": "2025-01-10",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 39.73
+        },
+        {
+          "date": "2025-01-11",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 40.92
+        },
+        {
+          "date": "2025-01-12",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 42.06
+        },
+        {
+          "date": "2025-01-13",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 43.15
+        },
+        {
+          "date": "2025-01-14",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 44.21
+        },
+        {
+          "date": "2025-01-15",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 45.23
+        },
+        {
+          "date": "2025-01-16",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 46.23
+        },
+        {
+          "date": "2025-01-17",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 47.19
+        },
+        {
+          "date": "2025-01-18",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 48.13
+        },
+        {
+          "date": "2025-01-19",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 49.04
+        },
+        {
+          "date": "2025-01-20",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 49.93
+        },
+        {
+          "date": "2025-01-21",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 50.8
+        },
+        {
+          "date": "2025-01-22",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 51.65
+        },
+        {
+          "date": "2025-01-23",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 52.48
+        },
+        {
+          "date": "2025-01-24",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 53.29
+        },
+        {
+          "date": "2025-01-25",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 54.09
+        },
+        {
+          "date": "2025-01-26",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 54.87
+        },
+        {
+          "date": "2025-01-27",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 55.64
+        }
+      ],
+      "backtest": {
+        "model": "naive",
+        "mae": 5.232,
+        "mape": 31.211,
+        "rmse": 6.361,
+        "coverage": 0.946,
+        "folds": 4
+      },
+      "action_plan": [
+        "Planejar cobertura para ~13 unidades/dia no horizonte de 28 dias.",
+        "Comparar MAE/MAPE do backtest antes de trocar o modelo em produ\u00e7\u00e3o.",
+        "Usar o intervalo superior como buffer de servi\u00e7o em picos promocionais.",
+        "Revisar cen\u00e1rios 'e se' antes de emitir pedido de compra."
+      ],
+      "limitations": [
+        "Baseline transparente: n\u00e3o \u00e9 deep learning nem modelo causal.",
+        "Intervalos usam aproxima\u00e7\u00e3o normal e ampliam com o horizonte.",
+        "Dataset demo sint\u00e9tico \u2014 m\u00e9tricas n\u00e3o generalizam para outro neg\u00f3cio sem retreinamento.",
+        "Eventos externos n\u00e3o modelados (feriados avan\u00e7ados, rupturas de fornecedor)."
+      ],
+      "disclaimer": "ForecastOps communicates uncertainty and evaluation, not certainty. Use forecasts as decision support with explicit limitations \u2014 never as unguarded automated purchase or staffing orders."
+    },
+    "seasonal_naive": {
+      "model": "seasonal_naive",
+      "metric": "units_sold",
+      "horizon_days": 28,
+      "confidence_level": 0.8,
+      "history_points": 365,
+      "forecast": [
+        {
+          "date": "2024-12-31",
+          "yhat": 10.0,
+          "yhat_lower": 1.72,
+          "yhat_upper": 18.28
+        },
+        {
+          "date": "2025-01-01",
+          "yhat": 19.0,
+          "yhat_lower": 7.29,
+          "yhat_upper": 30.71
+        },
+        {
+          "date": "2025-01-02",
+          "yhat": 17.0,
+          "yhat_lower": 2.65,
+          "yhat_upper": 31.35
+        },
+        {
+          "date": "2025-01-03",
+          "yhat": 23.0,
+          "yhat_lower": 6.44,
+          "yhat_upper": 39.56
+        },
+        {
+          "date": "2025-01-04",
+          "yhat": 26.0,
+          "yhat_lower": 7.48,
+          "yhat_upper": 44.52
+        },
+        {
+          "date": "2025-01-05",
+          "yhat": 19.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 39.29
+        },
+        {
+          "date": "2025-01-06",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 34.91
+        },
+        {
+          "date": "2025-01-07",
+          "yhat": 10.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 33.43
+        },
+        {
+          "date": "2025-01-08",
+          "yhat": 19.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 43.85
+        },
+        {
+          "date": "2025-01-09",
+          "yhat": 17.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 43.19
+        },
+        {
+          "date": "2025-01-10",
+          "yhat": 23.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 50.47
+        },
+        {
+          "date": "2025-01-11",
+          "yhat": 26.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 54.69
+        },
+        {
+          "date": "2025-01-12",
+          "yhat": 19.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 48.86
+        },
+        {
+          "date": "2025-01-13",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 43.99
+        },
+        {
+          "date": "2025-01-14",
+          "yhat": 10.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 42.08
+        },
+        {
+          "date": "2025-01-15",
+          "yhat": 19.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 52.13
+        },
+        {
+          "date": "2025-01-16",
+          "yhat": 17.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 51.15
+        },
+        {
+          "date": "2025-01-17",
+          "yhat": 23.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 58.14
+        },
+        {
+          "date": "2025-01-18",
+          "yhat": 26.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 62.1
+        },
+        {
+          "date": "2025-01-19",
+          "yhat": 19.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 56.04
+        },
+        {
+          "date": "2025-01-20",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 50.95
+        },
+        {
+          "date": "2025-01-21",
+          "yhat": 10.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 48.85
+        },
+        {
+          "date": "2025-01-22",
+          "yhat": 19.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 58.72
+        },
+        {
+          "date": "2025-01-23",
+          "yhat": 17.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 57.57
+        },
+        {
+          "date": "2025-01-24",
+          "yhat": 23.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 64.41
+        },
+        {
+          "date": "2025-01-25",
+          "yhat": 26.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 68.23
+        },
+        {
+          "date": "2025-01-26",
+          "yhat": 19.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 62.04
+        },
+        {
+          "date": "2025-01-27",
+          "yhat": 13.0,
+          "yhat_lower": 0.0,
+          "yhat_upper": 56.82
+        }
+      ],
+      "backtest": {
+        "model": "seasonal_naive",
+        "mae": 4.839,
+        "mape": 30.55,
+        "rmse": 5.867,
+        "coverage": 0.982,
+        "folds": 4
+      },
+      "action_plan": [
+        "Planejar cobertura para ~18 unidades/dia no horizonte de 28 dias.",
+        "Comparar MAE/MAPE do backtest antes de trocar o modelo em produ\u00e7\u00e3o.",
+        "Usar o intervalo superior como buffer de servi\u00e7o em picos promocionais.",
+        "Revisar cen\u00e1rios 'e se' antes de emitir pedido de compra."
+      ],
+      "limitations": [
+        "Baseline transparente: n\u00e3o \u00e9 deep learning nem modelo causal.",
+        "Intervalos usam aproxima\u00e7\u00e3o normal e ampliam com o horizonte.",
+        "Dataset demo sint\u00e9tico \u2014 m\u00e9tricas n\u00e3o generalizam para outro neg\u00f3cio sem retreinamento.",
+        "Eventos externos n\u00e3o modelados (feriados avan\u00e7ados, rupturas de fornecedor)."
+      ],
+      "disclaimer": "ForecastOps communicates uncertainty and evaluation, not certainty. Use forecasts as decision support with explicit limitations \u2014 never as unguarded automated purchase or staffing orders."
+    },
+    "moving_average": {
+      "model": "moving_average",
+      "metric": "units_sold",
+      "horizon_days": 28,
+      "confidence_level": 0.8,
+      "history_points": 365,
+      "forecast": [
+        {
+          "date": "2024-12-31",
+          "yhat": 17.79,
+          "yhat_lower": 9.73,
+          "yhat_upper": 25.84
+        },
+        {
+          "date": "2025-01-01",
+          "yhat": 17.79,
+          "yhat_lower": 6.39,
+          "yhat_upper": 29.18
+        },
+        {
+          "date": "2025-01-02",
+          "yhat": 17.79,
+          "yhat_lower": 3.83,
+          "yhat_upper": 31.74
+        },
+        {
+          "date": "2025-01-03",
+          "yhat": 17.79,
+          "yhat_lower": 1.67,
+          "yhat_upper": 33.9
+        },
+        {
+          "date": "2025-01-04",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 35.81
+        },
+        {
+          "date": "2025-01-05",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 37.53
+        },
+        {
+          "date": "2025-01-06",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 39.11
+        },
+        {
+          "date": "2025-01-07",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 40.58
+        },
+        {
+          "date": "2025-01-08",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 41.96
+        },
+        {
+          "date": "2025-01-09",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 43.27
+        },
+        {
+          "date": "2025-01-10",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 44.51
+        },
+        {
+          "date": "2025-01-11",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 45.7
+        },
+        {
+          "date": "2025-01-12",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 46.84
+        },
+        {
+          "date": "2025-01-13",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 47.94
+        },
+        {
+          "date": "2025-01-14",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 49.0
+        },
+        {
+          "date": "2025-01-15",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 50.02
+        },
+        {
+          "date": "2025-01-16",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 51.01
+        },
+        {
+          "date": "2025-01-17",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 51.98
+        },
+        {
+          "date": "2025-01-18",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 52.91
+        },
+        {
+          "date": "2025-01-19",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 53.82
+        },
+        {
+          "date": "2025-01-20",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 54.71
+        },
+        {
+          "date": "2025-01-21",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 55.58
+        },
+        {
+          "date": "2025-01-22",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 56.43
+        },
+        {
+          "date": "2025-01-23",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 57.26
+        },
+        {
+          "date": "2025-01-24",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 58.08
+        },
+        {
+          "date": "2025-01-25",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 58.88
+        },
+        {
+          "date": "2025-01-26",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 59.66
+        },
+        {
+          "date": "2025-01-27",
+          "yhat": 17.79,
+          "yhat_lower": 0.0,
+          "yhat_upper": 60.43
+        }
+      ],
+      "backtest": {
+        "model": "moving_average",
+        "mae": 4.454,
+        "mape": 29.707,
+        "rmse": 5.445,
+        "coverage": 0.964,
+        "folds": 4
+      },
+      "action_plan": [
+        "Planejar cobertura para ~18 unidades/dia no horizonte de 28 dias.",
+        "Comparar MAE/MAPE do backtest antes de trocar o modelo em produ\u00e7\u00e3o.",
+        "Usar o intervalo superior como buffer de servi\u00e7o em picos promocionais.",
+        "Revisar cen\u00e1rios 'e se' antes de emitir pedido de compra."
+      ],
+      "limitations": [
+        "Baseline transparente: n\u00e3o \u00e9 deep learning nem modelo causal.",
+        "Intervalos usam aproxima\u00e7\u00e3o normal e ampliam com o horizonte.",
+        "Dataset demo sint\u00e9tico \u2014 m\u00e9tricas n\u00e3o generalizam para outro neg\u00f3cio sem retreinamento.",
+        "Eventos externos n\u00e3o modelados (feriados avan\u00e7ados, rupturas de fornecedor)."
+      ],
+      "disclaimer": "ForecastOps communicates uncertainty and evaluation, not certainty. Use forecasts as decision support with explicit limitations \u2014 never as unguarded automated purchase or staffing orders."
+    },
+    "holt_winters": {
+      "model": "holt_winters",
+      "metric": "units_sold",
+      "horizon_days": 28,
+      "confidence_level": 0.8,
+      "history_points": 365,
+      "forecast": [
+        {
+          "date": "2024-12-31",
+          "yhat": 14.79,
+          "yhat_lower": 8.05,
+          "yhat_upper": 21.52
+        },
+        {
+          "date": "2025-01-01",
+          "yhat": 16.86,
+          "yhat_lower": 7.33,
+          "yhat_upper": 26.38
+        },
+        {
+          "date": "2025-01-02",
+          "yhat": 16.36,
+          "yhat_lower": 4.7,
+          "yhat_upper": 28.02
+        },
+        {
+          "date": "2025-01-03",
+          "yhat": 20.03,
+          "yhat_lower": 6.57,
+          "yhat_upper": 33.5
+        },
+        {
+          "date": "2025-01-04",
+          "yhat": 24.14,
+          "yhat_lower": 9.08,
+          "yhat_upper": 39.19
+        },
+        {
+          "date": "2025-01-05",
+          "yhat": 18.68,
+          "yhat_lower": 2.18,
+          "yhat_upper": 35.17
+        },
+        {
+          "date": "2025-01-06",
+          "yhat": 14.37,
+          "yhat_lower": 0.0,
+          "yhat_upper": 32.18
+        },
+        {
+          "date": "2025-01-07",
+          "yhat": 14.69,
+          "yhat_lower": 0.0,
+          "yhat_upper": 33.73
+        },
+        {
+          "date": "2025-01-08",
+          "yhat": 16.76,
+          "yhat_lower": 0.0,
+          "yhat_upper": 36.96
+        },
+        {
+          "date": "2025-01-09",
+          "yhat": 16.26,
+          "yhat_lower": 0.0,
+          "yhat_upper": 37.55
+        },
+        {
+          "date": "2025-01-10",
+          "yhat": 19.93,
+          "yhat_lower": 0.0,
+          "yhat_upper": 42.26
+        },
+        {
+          "date": "2025-01-11",
+          "yhat": 24.04,
+          "yhat_lower": 0.72,
+          "yhat_upper": 47.36
+        },
+        {
+          "date": "2025-01-12",
+          "yhat": 18.58,
+          "yhat_lower": 0.0,
+          "yhat_upper": 42.85
+        },
+        {
+          "date": "2025-01-13",
+          "yhat": 14.27,
+          "yhat_lower": 0.0,
+          "yhat_upper": 39.46
+        },
+        {
+          "date": "2025-01-14",
+          "yhat": 14.59,
+          "yhat_lower": 0.0,
+          "yhat_upper": 40.66
+        },
+        {
+          "date": "2025-01-15",
+          "yhat": 16.66,
+          "yhat_lower": 0.0,
+          "yhat_upper": 43.59
+        },
+        {
+          "date": "2025-01-16",
+          "yhat": 16.16,
+          "yhat_lower": 0.0,
+          "yhat_upper": 43.92
+        },
+        {
+          "date": "2025-01-17",
+          "yhat": 19.84,
+          "yhat_lower": 0.0,
+          "yhat_upper": 48.4
+        },
+        {
+          "date": "2025-01-18",
+          "yhat": 23.94,
+          "yhat_lower": 0.0,
+          "yhat_upper": 53.29
+        },
+        {
+          "date": "2025-01-19",
+          "yhat": 18.48,
+          "yhat_lower": 0.0,
+          "yhat_upper": 48.59
+        },
+        {
+          "date": "2025-01-20",
+          "yhat": 14.17,
+          "yhat_lower": 0.0,
+          "yhat_upper": 45.03
+        },
+        {
+          "date": "2025-01-21",
+          "yhat": 14.49,
+          "yhat_lower": 0.0,
+          "yhat_upper": 46.07
+        },
+        {
+          "date": "2025-01-22",
+          "yhat": 16.56,
+          "yhat_lower": 0.0,
+          "yhat_upper": 48.85
+        },
+        {
+          "date": "2025-01-23",
+          "yhat": 16.06,
+          "yhat_lower": 0.0,
+          "yhat_upper": 49.05
+        },
+        {
+          "date": "2025-01-24",
+          "yhat": 19.74,
+          "yhat_lower": 0.0,
+          "yhat_upper": 53.4
+        },
+        {
+          "date": "2025-01-25",
+          "yhat": 23.84,
+          "yhat_lower": 0.0,
+          "yhat_upper": 58.17
+        },
+        {
+          "date": "2025-01-26",
+          "yhat": 18.38,
+          "yhat_lower": 0.0,
+          "yhat_upper": 53.36
+        },
+        {
+          "date": "2025-01-27",
+          "yhat": 14.08,
+          "yhat_lower": 0.0,
+          "yhat_upper": 49.7
+        }
+      ],
+      "backtest": {
+        "model": "holt_winters",
+        "mae": 4.795,
+        "mape": 30.531,
+        "rmse": 5.803,
+        "coverage": 0.946,
+        "folds": 4
+      },
+      "action_plan": [
+        "Planejar cobertura para ~18 unidades/dia no horizonte de 28 dias.",
+        "Comparar MAE/MAPE do backtest antes de trocar o modelo em produ\u00e7\u00e3o.",
+        "Usar o intervalo superior como buffer de servi\u00e7o em picos promocionais.",
+        "Revisar cen\u00e1rios 'e se' antes de emitir pedido de compra."
+      ],
+      "limitations": [
+        "Baseline transparente: n\u00e3o \u00e9 deep learning nem modelo causal.",
+        "Intervalos usam aproxima\u00e7\u00e3o normal e ampliam com o horizonte.",
+        "Dataset demo sint\u00e9tico \u2014 m\u00e9tricas n\u00e3o generalizam para outro neg\u00f3cio sem retreinamento.",
+        "Eventos externos n\u00e3o modelados (feriados avan\u00e7ados, rupturas de fornecedor)."
+      ],
+      "disclaimer": "ForecastOps communicates uncertainty and evaluation, not certainty. Use forecasts as decision support with explicit limitations \u2014 never as unguarded automated purchase or staffing orders."
+    }
+  },
   "models": {
     "metric": "units_sold",
     "models": [
@@ -225,7 +1022,7 @@
         "mae": 5.232,
         "mape": 31.211,
         "rmse": 6.361,
-        "coverage": 1.0,
+        "coverage": 0.946,
         "folds": 4
       },
       {
@@ -233,7 +1030,7 @@
         "mae": 4.839,
         "mape": 30.55,
         "rmse": 5.867,
-        "coverage": 1.0,
+        "coverage": 0.982,
         "folds": 4
       },
       {
@@ -241,7 +1038,7 @@
         "mae": 4.454,
         "mape": 29.707,
         "rmse": 5.445,
-        "coverage": 1.0,
+        "coverage": 0.964,
         "folds": 4
       },
       {
@@ -249,7 +1046,7 @@
         "mae": 4.795,
         "mape": 30.531,
         "rmse": 5.803,
-        "coverage": 1.0,
+        "coverage": 0.946,
         "folds": 4
       }
     ]
@@ -272,6 +1069,5 @@
       "N\u00e3o modela restri\u00e7\u00f5es de fornecedor, MOQ ou custo de capital."
     ],
     "disclaimer": "ForecastOps demo uses synthetic operational sales. It is for portfolio evaluation of forecasting, backtesting and scenario decisions \u2014 not for automated purchasing on real inventory without human review."
-  },
-  "notice": "Static lab snapshot \u2014 synthetic operational forecast demo. Not production financial forecasting."
+  }
 }

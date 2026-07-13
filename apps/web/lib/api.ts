@@ -8,9 +8,17 @@ import type {
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
 const FORCE_STATIC = process.env.NEXT_PUBLIC_USE_STATIC_DEMO === "1";
 
+export type ModelName =
+  | "naive"
+  | "seasonal_naive"
+  | "moving_average"
+  | "holt_winters";
+
 type Snapshot = {
+  version?: string;
   demo: DemoSummary;
   forecast: ForecastResponse;
+  forecasts_by_model?: Partial<Record<ModelName, ForecastResponse>>;
   models: { metric: string; models: BacktestMetric[] };
   scenario: ScenarioResponse;
   notice?: string;
@@ -49,15 +57,16 @@ export async function fetchDemo(): Promise<DemoSummary> {
 }
 
 export async function runForecast(body: {
-  model: "naive" | "seasonal_naive" | "moving_average" | "holt_winters";
+  model: ModelName;
   horizon_days?: number;
   metric?: "units_sold" | "revenue";
   confidence_level?: number;
 }): Promise<ForecastResponse> {
   if (FORCE_STATIC) {
     const snap = await loadSnapshot();
-    // Snapshot is precomputed for holt_winters; return it for any model in static lab mode.
-    return { ...snap.forecast, model: body.model };
+    const byModel = snap.forecasts_by_model?.[body.model];
+    if (byModel) return byModel;
+    return snap.forecast;
   }
   try {
     return await requestJson(`${API_URL}/api/forecast`, {
@@ -67,7 +76,7 @@ export async function runForecast(body: {
     });
   } catch {
     const snap = await loadSnapshot();
-    return { ...snap.forecast, model: body.model };
+    return snap.forecasts_by_model?.[body.model] ?? snap.forecast;
   }
 }
 
@@ -76,18 +85,21 @@ export async function runScenario(body: {
   lead_time_days?: number;
   service_level?: number;
   current_stock?: number;
-  model?: "naive" | "seasonal_naive" | "moving_average" | "holt_winters";
+  model?: ModelName;
 }): Promise<ScenarioResponse> {
   if (FORCE_STATIC) {
     const snap = await loadSnapshot();
     const shock = body.demand_shock_pct ?? 0.1;
-    const base = snap.scenario.expected_demand_28d / 1.1;
-    const expected = base * (1 + shock);
+    const baseDemand = snap.scenario.expected_demand_28d / 1.1;
+    const expected = baseDemand * (1 + shock);
     const stock = body.current_stock ?? 120;
     const daily = expected / 28;
     const days = daily > 0 ? stock / daily : 999;
     const risk = Math.max(0, Math.min(1, 1 - stock / Math.max(expected, 1)));
-    const order = Math.max(0, Math.ceil(expected * 0.25 + risk * 40 - stock * 0.05));
+    const order = Math.max(
+      0,
+      Math.ceil(expected * (7 / 28) + risk * 25 - stock * 0.1),
+    );
     return {
       ...snap.scenario,
       scenario_label: `shock=${shock >= 0 ? "+" : ""}${(shock * 100).toFixed(0)}% | static-lab`,
@@ -100,6 +112,10 @@ export async function runScenario(body: {
         `Risco de ruptura estimado: ${(risk * 100).toFixed(0)}%.`,
         `Pedido sugerido (heurística lab): ${order} unidades.`,
         `Cobertura aproximada: ${days.toFixed(1)} dias.`,
+      ],
+      limitations: [
+        ...(snap.scenario.limitations ?? []),
+        "Static lab mode approximates scenario math client-side from the snapshot.",
       ],
     };
   }
@@ -125,4 +141,8 @@ export async function compareModels(
   } catch {
     return (await loadSnapshot()).models;
   }
+}
+
+export function isStaticDemoMode(): boolean {
+  return FORCE_STATIC;
 }
