@@ -1,0 +1,12 @@
+{
+  "name": "forecastops",
+  "private": true,
+  "description": "Operational forecasting lab with uncertainty, backtesting and inventory scenarios",
+  "scripts": {
+    "dev:web": "npm --prefix apps/web run dev",
+    "build:web": "npm --prefix apps/web run build",
+    "typecheck:web": "npm --prefix apps/web run typecheck",
+    "test:api": "apps/api/.venv/Scripts/python -m pytest -q",
+    "snapshot": "apps/api/.venv/Scripts/python scripts/generate_demo_snapshot.py"
+  }
+}
