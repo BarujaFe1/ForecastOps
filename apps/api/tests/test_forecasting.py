@@ -7,12 +7,17 @@ import pytest
 from app.models.schemas import ForecastRequest, ScenarioRequest
 from app.services.forecasting import (
     MODEL_NAMES,
-    _fit_predict,
-    _residual_std,
     compare_models,
     run_forecast,
     run_scenario,
 )
+from app.services.models import fit_predict as _fit_predict
+from app.services.uncertainty import residual_std
+
+
+def _residual_std(history, model):
+    return residual_std(history, fit_predict=_fit_predict, model=model)
+
 
 
 def test_naive_repeats_last_value():
