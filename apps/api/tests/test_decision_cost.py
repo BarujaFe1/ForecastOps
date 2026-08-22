@@ -12,16 +12,16 @@ from app.services.inventory import (
 
 
 def _policy(**overrides):
-    defaults = dict(
-        horizon_days=14,
-        lead_time_days=3,
-        review_period_days=1,
-        holding_cost_per_unit_day=0.35,
-        stockout_cost_per_unit=8.0,
-        waste_cost_per_unit=2.5,
-        service_level_target=0.95,
-        shelf_life_days=28,
-    )
+    defaults = {
+        "horizon_days": 14,
+        "lead_time_days": 3,
+        "review_period_days": 1,
+        "holding_cost_per_unit_day": 0.35,
+        "stockout_cost_per_unit": 8.0,
+        "waste_cost_per_unit": 2.5,
+        "service_level_target": 0.95,
+        "shelf_life_days": 28,
+    }
     defaults.update(overrides)
 
     class P:
