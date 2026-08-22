@@ -21,8 +21,12 @@ npm run build   # outputs apps/web/out with basePath /ForecastOps
 # 2) publish as a normal fast-forward commit (no force)
 git fetch origin gh-pages
 git worktree add ../gh-pages-tmp origin/gh-pages
-rm -rf ../gh-pages-tmp/*            # keep .git of worktree intact
-cp -r out/* ../gh-pages-tmp/
+Get-ChildItem ../gh-pages-tmp -Force |          # -Force: dotfiles matter!
+  Where-Object { $_.Name -ne ".git" } |
+  Remove-Item -Recurse -Force
+Copy-Item -Recurse -Force out/* ../gh-pages-tmp/
+New-Item -ItemType File -Path ../gh-pages-tmp/.nojekyll -Force  # CRITICAL:
+# without .nojekyll GitHub Pages runs Jekyll, which skips the `_next/` dir.
 cd ../gh-pages-tmp
 git add -A
 git commit -m "Deploy ForecastOps decision-engine demo to GitHub Pages"
