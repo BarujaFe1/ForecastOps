@@ -213,7 +213,7 @@ def run_forecast(payload: ForecastRequest) -> ForecastResponse:
         metric=payload.metric,
         horizon_days=payload.horizon_days,
         confidence_level=payload.confidence_level,
-        history_points=int(len(y)),
+        history_points=len(y),
         forecast=points,
         backtest=bt,
         action_plan=action_plan,
@@ -238,7 +238,7 @@ def run_scenario(payload: ScenarioRequest) -> ScenarioResponse:
     demand_std = float(np.std(shocked)) if len(shocked) > 1 else daily * 0.2
     safety = z * demand_std * math.sqrt(payload.lead_time_days)
     target = expected * (payload.lead_time_days / 28.0) + safety
-    order_qty = max(0, int(math.ceil(target - payload.current_stock)))
+    order_qty = max(0, math.ceil(target - payload.current_stock))
 
     cover_ratio = payload.current_stock / max(expected, 1.0)
     stockout_risk = float(max(0.0, min(1.0, 1.0 - cover_ratio)))
