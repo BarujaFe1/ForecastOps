@@ -84,7 +84,7 @@ def build_fixture() -> dict:
 def main() -> None:
     fixture = build_fixture()
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(json.dumps(fixture, indent=2), encoding="utf-8")
+    OUTPUT_PATH.write_text(json.dumps(fixture, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {OUTPUT_PATH} ({OUTPUT_PATH.stat().st_size} bytes)")
     print("accuracy ranking:", " > ".join(fixture["ranking_by_accuracy"]))
     print("cost ranking:    ", " > ".join(reversed(fixture["ranking_by_cost"])))
