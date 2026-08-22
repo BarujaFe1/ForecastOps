@@ -10,5 +10,5 @@ router = APIRouter(tags=["scenario"])
 async def scenario(payload: ScenarioRequest):
     try:
         return run_scenario(payload)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc

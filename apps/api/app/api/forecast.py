@@ -10,7 +10,7 @@ router = APIRouter(tags=["forecast"])
 async def forecast(payload: ForecastRequest):
     try:
         return run_forecast(payload)
-    except Exception as exc:  # noqa: BLE001 — surface clean API errors
+    except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
@@ -18,5 +18,5 @@ async def forecast(payload: ForecastRequest):
 async def models_compare(metric: str = "units_sold"):
     try:
         return {"metric": metric, "models": compare_models(metric)}
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc

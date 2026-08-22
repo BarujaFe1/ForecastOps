@@ -35,7 +35,7 @@ def load_demo_summary() -> DemoSummary:
             "365 days of synthetic daily sales for one SKU with seasonality, "
             "weekday effects and promo spikes."
         ),
-        rows=int(len(df)),
+        rows=len(df),
         columns=list(df.columns),
         date_start=str(df["date"].min().date()),
         date_end=str(df["date"].max().date()),

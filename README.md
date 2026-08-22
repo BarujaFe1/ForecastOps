@@ -72,7 +72,31 @@ Previsões pontuais sem incerteza induzem falsa precisão. Operações precisam 
 - Backtesting temporal
 - Fan charts de incerteza
 - What-ifs de inventário
+- **Decision Engine** — ranking dual por acurácia e por custo operacional
 - Export estático para GitHub Pages
+
+---
+
+## Decision Engine — o modelo "melhor" pode ser o mais caro
+
+A mesma série é avaliada duas vezes: por acurácia estatística (RMSE/MAE/MASE)
+e pelo custo operacional que as decisões induzidas geram — stockout, holding e
+waste sob uma política explícita (`data/policies/default.yml`).
+
+**Counterexample dourado** (fixture sintética determinística, travada por teste):
+
+| Modelo | RMSE | Custo operacional/fold |
+|---|---|---|
+| seasonal_naive | **7.58 (melhor)** | **774.9 (pior)** |
+| naive | 22.88 | 615.2 (melhor) |
+
+O vencedor de RMSE planeja buffers enxutos que estouram nos picos promocionais
+($8/unidade de stockout vs $0.35/unit·dia de holding). Reduzir o custo de
+stockout para ≤ $4 inverte o vencedor — comprove no slider da demo.
+
+![Decision Engine dual ranking](./assets/screenshots/09-decision-dual-ranking.png)
+
+Método completo: [`docs/DECISION_FORECASTING_METHOD.md`](./docs/DECISION_FORECASTING_METHOD.md).
 
 ---
 
@@ -115,6 +139,7 @@ Point forecasts without uncertainty create false precision. Operations need fan 
 - Temporal backtesting
 - Uncertainty fan charts
 - Inventory what-ifs
+- **Decision Engine** — dual ranking by accuracy vs operational cost (see PT-BR section; test-locked counterexample: best-RMSE model is the most expensive to run)
 - Static export for GitHub Pages
 
 ---
@@ -238,6 +263,7 @@ Para Pages: cd apps/web && npm run build:gh-pages.
 
 ### Implementado
 - Baselines, backtest, fan charts, what-ifs, Pages demo
+- Decision Engine: ranking dual, sensibilidade de custos, counterexample dourado testado (52 testes, G1–G6)
 
 ### Planejado
 - Mais baselines

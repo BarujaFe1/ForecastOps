@@ -3,7 +3,7 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import demo, forecast, health, methodology, scenario
+from app.api import decision, demo, forecast, health, methodology, scenario
 
 app = FastAPI(
     title="ForecastOps API",
@@ -42,3 +42,4 @@ app.include_router(demo.router, prefix="/api")
 app.include_router(forecast.router, prefix="/api")
 app.include_router(scenario.router, prefix="/api")
 app.include_router(methodology.router, prefix="/api")
+app.include_router(decision.router, prefix="/api")

@@ -22,7 +22,7 @@ ForecastOps uses **rolling temporal backtesting**. History is never shuffled. Ea
 
 ## Uncertainty
 
-Interval fan charts widen with horizon using a residual-based normal approximation. They communicate uncertainty; they are not calibrated probabilistic forecasts for every business.
+Interval fan charts widen with horizon using a **model-specific residual** normal approximation. They communicate uncertainty; they are not calibrated probabilistic forecasts for every business.
 
 ## Responsible use
 
