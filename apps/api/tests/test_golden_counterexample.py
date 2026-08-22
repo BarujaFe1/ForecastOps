@@ -10,6 +10,7 @@ import copy
 
 import numpy as np
 import pytest
+
 from app.services.decision_score import rank_by_accuracy, rank_by_cost
 from app.services.golden_fixture import (
     accuracy_winner,

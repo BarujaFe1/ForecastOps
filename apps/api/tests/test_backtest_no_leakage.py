@@ -6,6 +6,7 @@ from itertools import pairwise
 
 import numpy as np
 import pytest
+
 from app.services.backtest import (
     FoldResult,
     rolling_origin_forecasts,

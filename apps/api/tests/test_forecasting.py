@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+
 from app.models.schemas import ForecastRequest, ScenarioRequest
 from app.services.forecasting import (
     MODEL_NAMES,

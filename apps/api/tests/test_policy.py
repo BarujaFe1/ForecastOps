@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+
 from app.services.policy import (
     DEFAULT_POLICY_PATH,
     PolicyConfig,

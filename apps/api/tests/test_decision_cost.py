@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+
 from app.services.inventory import (
     InventoryOutcome,
     implied_service_target,
