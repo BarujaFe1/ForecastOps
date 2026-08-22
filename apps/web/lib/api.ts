@@ -8,6 +8,11 @@ import type {
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
 const FORCE_STATIC = process.env.NEXT_PUBLIC_USE_STATIC_DEMO === "1";
 
+/** Base path for static assets under GitHub Pages export (inlined at build). */
+export function assetPrefix(): string {
+  return process.env.NEXT_PUBLIC_ASSET_PREFIX ?? "";
+}
+
 export type ModelName =
   | "naive"
   | "seasonal_naive"
@@ -28,7 +33,7 @@ let snapshotPromise: Promise<Snapshot> | null = null;
 
 async function loadSnapshot(): Promise<Snapshot> {
   if (!snapshotPromise) {
-    snapshotPromise = fetch("/demo-snapshot.json", { cache: "force-cache" }).then(
+    snapshotPromise = fetch(`${assetPrefix()}/demo-snapshot.json`, { cache: "force-cache" }).then(
       async (res) => {
         if (!res.ok) throw new Error(`Snapshot unavailable (HTTP ${res.status})`);
         return res.json() as Promise<Snapshot>;

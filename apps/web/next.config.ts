@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     ? {
         basePath: "/ForecastOps",
         assetPrefix: "/ForecastOps/",
+        env: { NEXT_PUBLIC_ASSET_PREFIX: "/ForecastOps" },
       }
     : {}),
 };

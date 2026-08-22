@@ -42,6 +42,9 @@ def build_fixture() -> dict:
             "total_cost": s.total_cost,
             "stockout_units": s.stockout_units,
             "holding_units_days": s.holding_units_days,
+            "waste_units": detail_by_model[s.model].waste_units,
+            "achieved_service_level": detail_by_model[s.model].achieved_service_level,
+            "folds_evaluated": detail_by_model[s.model].folds_evaluated,
         }
 
     detail_by_model = {e.score.model: e.detail for e in evals}

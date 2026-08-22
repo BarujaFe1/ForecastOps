@@ -305,6 +305,45 @@ tr.is-best td {
   font-weight: 600;
 }
 
+.rank-pill {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.rank-pill.accuracy {
+  color: #04120e;
+  background: #3dceb0;
+}
+
+.rank-pill.cost {
+  color: #241a02;
+  background: #f0b429;
+}
+
+.cost-bar {
+  display: inline-block;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(240, 180, 41, 0.85), rgba(255, 107, 107, 0.85));
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  min-width: 2px;
+}
+
+.inversion-banner {
+  border-color: rgba(240, 180, 41, 0.55);
+  background:
+    radial-gradient(600px 200px at 12% -20%, rgba(240, 180, 41, 0.14), transparent 60%),
+    linear-gradient(180deg, rgba(13, 34, 51, 0.95), rgba(8, 22, 34, 0.92));
+}
+
 .story {
   margin: 0;
   padding-left: 1.2rem;

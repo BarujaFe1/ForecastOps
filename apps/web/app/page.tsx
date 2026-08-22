@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { ForecastChart } from "@/components/ForecastChart";
+import { Topbar } from "@/components/Topbar";
 import {
   compareModels,
   fetchDemo,
@@ -112,22 +113,7 @@ export default function HomePage() {
 
   return (
     <>
-      <header className="topbar">
-        <div className="topbar-inner">
-          <a className="logo" href="#top">
-            ForecastOps
-          </a>
-          <nav aria-label="Primary">
-            <a href="#cockpit">Cockpit</a>
-            <a href="#backtest">Backtest</a>
-            <a href="#scenario">Scenario</a>
-            <a href="#methodology">Methodology</a>
-          </nav>
-          <span className={`mode-badge ${staticMode ? "static" : "live"}`}>
-            {staticMode ? "Static lab" : "API mode"}
-          </span>
-        </div>
-      </header>
+      <Topbar staticMode={staticMode} activeHref="/" />
 
       <main id="top">
         <section className="hero">

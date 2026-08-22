@@ -394,7 +394,10 @@
       "interval_coverage": 0.786,
       "total_cost": 615.21,
       "stockout_units": 0.0,
-      "holding_units_days": 1757.75
+      "holding_units_days": 1757.75,
+      "waste_units": 0.0,
+      "achieved_service_level": 1.0,
+      "folds_evaluated": 8
     },
     {
       "model": "seasonal_naive",
@@ -404,7 +407,10 @@
       "interval_coverage": 0.786,
       "total_cost": 774.92,
       "stockout_units": 88.86,
-      "holding_units_days": 183.0
+      "holding_units_days": 183.0,
+      "waste_units": 0.0,
+      "achieved_service_level": 0.7314,
+      "folds_evaluated": 8
     },
     {
       "model": "moving_average",
@@ -414,7 +420,10 @@
       "interval_coverage": 0.786,
       "total_cost": 690.31,
       "stockout_units": 0.0,
-      "holding_units_days": 1972.32
+      "holding_units_days": 1972.32,
+      "waste_units": 0.0,
+      "achieved_service_level": 1.0,
+      "folds_evaluated": 8
     },
     {
       "model": "holt_winters",
@@ -424,7 +433,10 @@
       "interval_coverage": 0.786,
       "total_cost": 615.57,
       "stockout_units": 65.54,
-      "holding_units_days": 260.77
+      "holding_units_days": 260.77,
+      "waste_units": 0.0,
+      "achieved_service_level": 0.8019,
+      "folds_evaluated": 8
     }
   ],
   "ranking_by_accuracy": [
